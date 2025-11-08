@@ -1,0 +1,10 @@
+const express=require("express")
+const router=express.Router()
+const verifyJWT=require("../middleware/verifyJWT")
+const cartController=require("../controllers/cartController")
+router.use(verifyJWT)
+router.get("/get-cart",cartController.getCart)
+router.post("/add",cartController.addProduct)
+router.get("/:productId",cartController.getProductById)
+router.delete("/delete/:productId",cartController.deleteProduct)
+module.exports=router
